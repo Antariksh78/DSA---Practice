@@ -1,0 +1,17 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+class Node{
+    public:
+        int data;
+        Node *next;
+
+        Node(int value){
+            data = value;
+            next = NULL;
+        }
+};
+
+int main(){
+    int arr[] = {1,2,3,4,5};
+}
