@@ -1,6 +1,5 @@
 #include <bits/stdc++.h>
 using namespace std;
-
 class Node{
     public:
     int data;
@@ -11,7 +10,6 @@ class Node{
         next = NULL;
     }
 };
-
 Node* create_ll(){
     vector<int> arr = {2,3,1,9,8};
     Node* head = NULL,*tail = NULL;
@@ -28,16 +26,23 @@ Node* create_ll(){
     return head;
 }
 
-Node* rotate_ll(Node* head){
-    if(head==NULL || head->next==NULL)return head;
-
-    Node* curr = head;Node* prev = NULL;
-    while(curr->next!=NULL){
+Node* rotate_ll(Node* head,int k){
+    Node* temp = head;
+    int count=1;
+    while(temp->next){
+        count++;
+        temp = temp->next;
+    }
+    count = count-k;
+    Node* prev = NULL;
+    Node* curr = head;
+    // count--;
+    while(count--){
         prev = curr;
         curr = curr->next;
     }
     prev->next = NULL;
-    curr->next = head;
+    temp->next = head;
     head = curr;
     return head;
 }
@@ -45,7 +50,7 @@ Node* rotate_ll(Node* head){
 
 int main(){
     Node* head = create_ll();
-    head = rotate_ll(head);
+    head = rotate_ll(head,2);
     Node* temp = head;
     while(temp){
         cout<<temp->data<<"-->";
