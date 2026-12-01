@@ -26,7 +26,7 @@ Node* build(){
     return head;
 }
 
-Node* remove_kth_element(Node* head,int k){
+Node* remove_every_kth_element(Node* head,int k){
     if(k==1){
         return NULL;
     }
@@ -51,7 +51,7 @@ Node* remove_kth_element(Node* head,int k){
 
 int main(){
     Node* head = build();
-    Node* temp = remove_kth_element(head,2);
+    Node* temp = remove_every_kth_element(head,2);
     while(temp){
         cout<<temp->data<<"-->";
         temp = temp->next;
