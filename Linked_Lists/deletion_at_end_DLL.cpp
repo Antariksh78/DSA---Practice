@@ -1,17 +1,12 @@
 #include <bits/stdc++.h>
+#include <build.h>
 using namespace std;
-class Node{
-    int data;
-    Node* next;
-    Node* prev;
-    Node(int val){
-        data = val;
-        next = NULL;
-        prev = NULL;
-    }
-};
+Node* delet(Node* head){
 
-
+    return head;
+}
 int main(){
-
+    Node* head = NULL;
+    vector<int> arr = {2,3,1,9,8};
+    head = build(arr,head);
 }

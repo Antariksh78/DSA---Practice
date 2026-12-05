@@ -14,7 +14,7 @@ class Node{
         prev = nullptr;
     }
 };
-inline Node* build(vector<int> arr,Node* head) {
+inline Node* build(const vector<int>& arr, Node* head = nullptr){
     for (int i = (int)arr.size() - 1; i >= 0; i--) {
         if (head == nullptr) {
             head = new Node(arr[i]);
