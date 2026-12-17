@@ -55,6 +55,12 @@ int countLeaves(Node* root) {
     leaf(root,count);
     return count;
 }
+int height(Node* root){
+    if(root == NULL) return 0;
+    else{
+        return 1+max(height(root->left),height(root->right));
+    }
+}
 
 int main(){
     vector<int> arr = {1,2,4,-1,-1,5,7,-1,-1,-1,3,6,-1,-1,-1};
@@ -63,4 +69,5 @@ int main(){
     int count = 0;
     size_of_tree(root,count);
     cout<<count;
+    cout<<height(root);
 }
